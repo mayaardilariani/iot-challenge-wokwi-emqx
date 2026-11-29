@@ -1,0 +1,441 @@
+[
+  {
+    "id": "c2_tab",
+    "type": "tab",
+    "label": "Challenge Level 2",
+    "disabled": false,
+    "info": "Challenge Node-RED + EMQX + Wokwi - Level 2 - NIM 2410020050"
+  },
+  {
+    "id": "c2_broker",
+    "type": "mqtt-broker",
+    "name": "EMQX (broker.emqx.io)",
+    "broker": "broker.emqx.io",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "c2_ui_tab",
+    "type": "ui_tab",
+    "name": "Challenge L2",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "c2_g_mon",
+    "type": "ui_group",
+    "name": "Monitoring",
+    "tab": "c2_ui_tab",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "c2_g_ctl",
+    "type": "ui_group",
+    "name": "Kontrol",
+    "tab": "c2_ui_tab",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "c2_g_stat",
+    "type": "ui_group",
+    "name": "Status",
+    "tab": "c2_ui_tab",
+    "order": 3,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "c2_in_suhu",
+    "type": "mqtt in",
+    "z": "c2_tab",
+    "name": "Suhu (mqtt in)",
+    "topic": "iot/2410020050/sensor/suhu",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "c2_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 80,
+    "wires": [
+      [
+        "c2_parse"
+      ]
+    ]
+  },
+  {
+    "id": "c2_parse",
+    "type": "function",
+    "z": "c2_tab",
+    "name": "Parse Float",
+    "func": "var v = parseFloat(msg.payload);\nif (isNaN(v)) { return null; }\nmsg.payload = v;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 80,
+    "wires": [
+      [
+        "c2_gauge",
+        "c2_cek"
+      ]
+    ]
+  },
+  {
+    "id": "c2_gauge",
+    "type": "ui_gauge",
+    "z": "c2_tab",
+    "name": "Suhu",
+    "group": "c2_g_mon",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Suhu (DHT22)",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 50,
+    "colors": [
+      "#00b500",
+      "#e6e600",
+      "#ca3838"
+    ],
+    "seg1": "30",
+    "seg2": "35",
+    "diff": false,
+    "className": "",
+    "x": 610,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "c2_sw_led",
+    "type": "ui_switch",
+    "z": "c2_tab",
+    "name": "Kontrol LED (GPIO 2)",
+    "label": "LED",
+    "tooltip": "",
+    "group": "c2_g_ctl",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "decouple": "true",
+    "topic": "iot/2410020050/aktuator/led",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "",
+    "oncolor": "",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "",
+    "offcolor": "",
+    "animate": false,
+    "className": "",
+    "x": 190,
+    "y": 180,
+    "wires": [
+      [
+        "c2_out_led"
+      ]
+    ]
+  },
+  {
+    "id": "c2_out_led",
+    "type": "mqtt out",
+    "z": "c2_tab",
+    "name": "Perintah LED",
+    "topic": "iot/2410020050/aktuator/led",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "c2_broker",
+    "x": 420,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "c2_in_st_led",
+    "type": "mqtt in",
+    "z": "c2_tab",
+    "name": "Status LED (feedback)",
+    "topic": "iot/2410020050/status/led",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "c2_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 250,
+    "wires": [
+      [
+        "c2_txt_led",
+        "c2_sw_led"
+      ]
+    ]
+  },
+  {
+    "id": "c2_txt_led",
+    "type": "ui_text",
+    "z": "c2_tab",
+    "group": "c2_g_stat",
+    "order": 1,
+    "width": 6,
+    "height": 1,
+    "name": "Status LED",
+    "label": "Status LED",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 450,
+    "y": 250,
+    "wires": []
+  },
+  {
+    "id": "c2_sl_pwm",
+    "type": "ui_slider",
+    "z": "c2_tab",
+    "name": "PWM LED (0-255)",
+    "label": "Kecerahan LED",
+    "tooltip": "",
+    "group": "c2_g_ctl",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "passthru": false,
+    "outs": "end",
+    "topic": "iot/2410020050/aktuator/pwm",
+    "topicType": "str",
+    "min": 0,
+    "max": 255,
+    "step": 1,
+    "className": "",
+    "x": 190,
+    "y": 330,
+    "wires": [
+      [
+        "c2_out_pwm"
+      ]
+    ]
+  },
+  {
+    "id": "c2_out_pwm",
+    "type": "mqtt out",
+    "z": "c2_tab",
+    "name": "Perintah PWM",
+    "topic": "iot/2410020050/aktuator/pwm",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "c2_broker",
+    "x": 420,
+    "y": 330,
+    "wires": []
+  },
+  {
+    "id": "c2_in_st_pwm",
+    "type": "mqtt in",
+    "z": "c2_tab",
+    "name": "Status PWM (feedback)",
+    "topic": "iot/2410020050/status/pwm",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "c2_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 400,
+    "wires": [
+      [
+        "c2_txt_pwm",
+        "c2_pwm_num"
+      ]
+    ]
+  },
+  {
+    "id": "c2_txt_pwm",
+    "type": "ui_text",
+    "z": "c2_tab",
+    "group": "c2_g_stat",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "Nilai PWM",
+    "label": "Nilai PWM",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "className": "",
+    "x": 450,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "c2_pwm_num",
+    "type": "function",
+    "z": "c2_tab",
+    "name": "ke Angka",
+    "func": "var v = parseInt(msg.payload, 10);\nif (isNaN(v)) { return null; }\nmsg.payload = v;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 450,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "c2_cek",
+    "type": "function",
+    "z": "c2_tab",
+    "name": "Cek Suhu > 35",
+    "func": "var BATAS = 35;\nvar t = msg.payload;\nif (t > BATAS) {\n    var teks = {payload: '\\u26A0 SUHU TINGGI: ' + t + ' \\u00B0C (> ' + BATAS + ' \\u00B0C)', color: 'red'};\n    var toast = {topic: 'PERINGATAN SUHU', payload: 'Suhu ' + t + ' \\u00B0C melebihi ' + BATAS + ' \\u00B0C'};\n    return [teks, toast];\n}\nreturn [{payload: 'Suhu normal: ' + t + ' \\u00B0C', color: 'green'}, null];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 610,
+    "y": 130,
+    "wires": [
+      [
+        "c2_txt_peringatan"
+      ],
+      [
+        "c2_toast"
+      ]
+    ]
+  },
+  {
+    "id": "c2_txt_peringatan",
+    "type": "ui_text",
+    "z": "c2_tab",
+    "group": "c2_g_mon",
+    "order": 2,
+    "width": 6,
+    "height": 1,
+    "name": "Peringatan Suhu",
+    "label": "",
+    "format": "<font color=\"{{msg.color}}\"><b>{{msg.payload}}</b></font>",
+    "layout": "row-spread",
+    "className": "",
+    "x": 840,
+    "y": 110,
+    "wires": []
+  },
+  {
+    "id": "c2_toast",
+    "type": "ui_toast",
+    "z": "c2_tab",
+    "position": "top right",
+    "displayTime": "5",
+    "highlight": "#ff0000",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "className": "",
+    "topic": "",
+    "name": "Toast Alarm (merah)",
+    "x": 830,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "c2_in_alarm",
+    "type": "mqtt in",
+    "z": "c2_tab",
+    "name": "Alarm dari ESP32",
+    "topic": "iot/2410020050/alarm/suhu",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "c2_broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 520,
+    "wires": [
+      [
+        "c2_alarm_fmt"
+      ]
+    ]
+  },
+  {
+    "id": "c2_alarm_fmt",
+    "type": "function",
+    "z": "c2_tab",
+    "name": "Warna Alarm",
+    "func": "var s = String(msg.payload);\nmsg.color = s.indexOf('ALARM') === 0 ? 'red' : 'green';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 520,
+    "wires": [
+      [
+        "c2_txt_alarm"
+      ]
+    ]
+  },
+  {
+    "id": "c2_txt_alarm",
+    "type": "ui_text",
+    "z": "c2_tab",
+    "group": "c2_g_stat",
+    "order": 3,
+    "width": 6,
+    "height": 1,
+    "name": "Alarm ESP32",
+    "label": "Alarm ESP32",
+    "format": "<font color=\"{{msg.color}}\"><b>{{msg.payload}}</b></font>",
+    "layout": "row-spread",
+    "className": "",
+    "x": 640,
+    "y": 520,
+    "wires": []
+  }
+]
