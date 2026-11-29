@@ -26,10 +26,10 @@ DHT22 --> ESP32 (Wokwi) --publish--> broker.emqx.io:1883 --subscribe--> Node-RED
 | Status LED | `iot/2410020050/status/led` | ESP32 -> Node-RED |
 
 ### 3. Screenshot Serial Monitor Wokwi
-[ISI] `![serial level 1](docs/level1-serial.png)` (tampilkan publish suhu dan perintah yang diterima)
+![serial level 1](docs/level1-serial.png)`
 
 ### 4. Screenshot Dashboard Node-RED
-[ISI] `![dashboard level 1](docs/level1-dashboard.png)`
+![dashboard level 1](docs/level1-dashboard.png)`
 
 ### 5. Kendala dan solusi
 - Library Manager Wokwi gagal memuat (*Error loading library index*). Solusi: library ditulis manual lewat file `libraries.txt` (PubSubClient, DHT sensor library, Adafruit Unified Sensor).
@@ -63,10 +63,10 @@ Node-RED: suhu > 35 C --> ui_text + ui_toast merah
 | Alarm suhu | `iot/2410020050/alarm/suhu` | ESP32 -> Node-RED |
 
 ### 3. Screenshot Serial Monitor Wokwi
-[ISI] `![serial level 2](docs/level2-serial.png)` (tampilkan PWM diterima dan `[ALARM]` saat suhu > 35)
+![serial level 2](docs/level2-serial.png)` (tampilkan PWM diterima dan `[ALARM]` saat suhu > 35)
 
 ### 4. Screenshot Dashboard Node-RED
-[ISI] `![dashboard level 2](docs/level2-dashboard.png)` (ambil saat peringatan merah muncul)
+![dashboard level 2](docs/level2-dashboard.png)` (ambil saat peringatan merah muncul)
 
 ### 5. Kendala dan solusi
 - Switch LED dan slider PWM memakai pin yang sama (GPIO 2) sehingga saling memengaruhi. Solusi: status LED ditentukan dari duty PWM (duty > 0 = ON, 0 = OFF), switch ON memakai kecerahan terakhir.
@@ -103,10 +103,10 @@ Mode AUTO: suhu > 35 C -> buzzer ON + servo 90 ; suhu <= 35 C -> buzzer OFF + se
 | Servo / status | `iot/2410020050/aktuator/servo`, `iot/2410020050/status/servo` | dua arah |
 
 ### 3. Screenshot Serial Monitor Wokwi
-[ISI] `![serial level 3](docs/level3-serial.png)`
+![serial level 3](docs/level3-serial.png)`
 
 ### 4. Screenshot Dashboard Node-RED
-[ISI] `![dashboard level 3](docs/level3-dashboard.png)` (mode AUTO saat suhu > 35 C dan saat MANUAL)
+![dashboard level 3](docs/level3-dashboard-auto.png)
 
 ### 5. Kendala dan solusi
 - Kontrol manual bentrok dengan mode AUTO. Solusi: pada mode AUTO perintah manual buzzer dan servo diabaikan dan status dikirim ulang agar switch kembali sesuai kondisi perangkat.
