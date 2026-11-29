@@ -63,10 +63,10 @@ Node-RED: suhu > 35 C --> ui_text + ui_toast merah
 | Alarm suhu | `iot/2410020050/alarm/suhu` | ESP32 -> Node-RED |
 
 ### 3. Screenshot Serial Monitor Wokwi
-![serial level 2](docs/level2-serial.png)` (tampilkan PWM diterima dan `[ALARM]` saat suhu > 35)
+![serial level 2](docs/level2-serial.png)
 
 ### 4. Screenshot Dashboard Node-RED
-![dashboard level 2](docs/level2-dashboard.png)` (ambil saat peringatan merah muncul)
+![dashboard level 2](docs/level2-dashboard.png)
 
 ### 5. Kendala dan solusi
 - Switch LED dan slider PWM memakai pin yang sama (GPIO 2) sehingga saling memengaruhi. Solusi: status LED ditentukan dari duty PWM (duty > 0 = ON, 0 = OFF), switch ON memakai kecerahan terakhir.
@@ -103,7 +103,7 @@ Mode AUTO: suhu > 35 C -> buzzer ON + servo 90 ; suhu <= 35 C -> buzzer OFF + se
 | Servo / status | `iot/2410020050/aktuator/servo`, `iot/2410020050/status/servo` | dua arah |
 
 ### 3. Screenshot Serial Monitor Wokwi
-![serial level 3](docs/level3-serial.png)`
+![serial level 3](docs/level3-serial.png)
 
 ### 4. Screenshot Dashboard Node-RED
 ![dashboard level 3](docs/level3-dashboard-auto.png)
