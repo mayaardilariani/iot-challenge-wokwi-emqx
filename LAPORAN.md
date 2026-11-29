@@ -31,6 +31,9 @@ DHT22 --> ESP32 (Wokwi) --publish--> broker.emqx.io:1883 --subscribe--> Node-RED
 ### 4. Screenshot Dashboard Node-RED
 ![dashboard level 1](docs/level1-dashboard.png)`
 
+Video demo: [Tonton video Level 1]
+https://drive.google.com/file/d/1XBGSIFLoXOfLr6fnUQhQ5F0YFW4vR5Lh/view?usp=drivesdk
+
 ### 5. Kendala dan solusi
 - Library Manager Wokwi gagal memuat (*Error loading library index*). Solusi: library ditulis manual lewat file `libraries.txt` (PubSubClient, DHT sensor library, Adafruit Unified Sensor).
 - Tombol dashboard terlihat tidak berfungsi dan data tidak masuk. Penyebabnya simulasi Wokwi berada di tab latar belakang sehingga diperlambat browser. Solusi: Wokwi dipindah ke jendela sendiri yang selalu terlihat.
@@ -67,6 +70,9 @@ Node-RED: suhu > 35 C --> ui_text + ui_toast merah
 
 ### 4. Screenshot Dashboard Node-RED
 ![dashboard level 2](docs/level2-dashboard.png)
+
+Video demo: [Tonton video Level 2]
+https://drive.google.com/file/d/1QImhDSYCR7xlCtcREyNvSeBS98lUR9SN/view?usp=drivesdk
 
 ### 5. Kendala dan solusi
 - Switch LED dan slider PWM memakai pin yang sama (GPIO 2) sehingga saling memengaruhi. Solusi: status LED ditentukan dari duty PWM (duty > 0 = ON, 0 = OFF), switch ON memakai kecerahan terakhir.
@@ -107,6 +113,9 @@ Mode AUTO: suhu > 35 C -> buzzer ON + servo 90 ; suhu <= 35 C -> buzzer OFF + se
 
 ### 4. Screenshot Dashboard Node-RED
 ![dashboard level 3](docs/level3-dashboard-auto.png)
+
+Video demo: [Tonton video Level 3]
+https://drive.google.com/file/d/1-G4Q9gvzgA21Ev7oIyow5I2Q5E2D6AAu/view?usp=drivesdk
 
 ### 5. Kendala dan solusi
 - Kontrol manual bentrok dengan mode AUTO. Solusi: pada mode AUTO perintah manual buzzer dan servo diabaikan dan status dikirim ulang agar switch kembali sesuai kondisi perangkat.
